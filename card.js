@@ -19,7 +19,7 @@ function Card(el, onPress) {
     $('.cap small').textContent = on ? 'UNLOCK' : 'LOCK'; $('.cap span').innerHTML = s === 'you' ? LOCK : PAW;
     $('.bx p').textContent = paw ? 'Something walked across your keyboard, so it’s locked now. Type “unlock” or click the button when you’re back.' : on ? `Nothing gets typed until ${me.left ? 'the timer runs out, or ' : ''}you type “unlock” or click the button.` : 'It locks by itself when a cat walks on the keys. Lock it yourself to clean or step away.';
     $('.br').innerHTML = on ? `${KEYB}<span>${me.n} key${me.n === 1 ? '' : 's'} caught</span><span>${me.left ? me.left + ' left' : ''}</span>` : `${TIMER}<span>Until I unlock</span><span>${LINE('<path d="M7 10l5 5 5-5"/>')}</span>`;
-    $('.ft').textContent = on ? 'Releases if your computer locks or sleeps' : '36 locks, zero typos';
+    $('.ft').textContent = on ? `Releases if your ${/Windows/.test(navigator.userAgent) ? 'PC' : 'Mac'} locks or sleeps` : '36 locks, zero typos';
   };
   me.set('rest'); return me;
 }
