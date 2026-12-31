@@ -17,59 +17,30 @@
     if (location.search) history.replaceState(null, "", location.pathname + location.hash);
   })();
 </script>
+<link rel="stylesheet" href="../style.css">
 <style>
-  :root {
-    --bg: #f6f2ec; --surface: #ffffff; --ink: #2a2621; --soft: #6f675d; --faint: #9a9186; --line: rgba(42, 38, 33, .09);
-    --coral: #e8573f; --coral-ui: #e8704f; --coral-soft: rgba(232, 112, 79, .12); --teal: #2aa68f; --teal-soft: rgba(42, 166, 143, .12);
-    --shadow: 0 30px 70px -30px rgba(60, 40, 20, .35);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #151311; --surface: #211e1a; --ink: #f3ece1; --soft: #a69d90; --faint: #7d756b; --line: rgba(255, 255, 255, .09);
-      --coral: #ff8a72; --coral-ui: #ff8a5c; --coral-soft: rgba(255, 138, 92, .14); --teal: #4fd6b8; --teal-soft: rgba(79, 214, 184, .13);
-      --shadow: 0 30px 70px -30px rgba(0, 0, 0, .8); }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
-  h1, h2, .brand { font-family: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", system-ui, sans-serif; letter-spacing: -.015em; }
-  a { color: var(--coral); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  svg.i { width: 1em; height: 1em; flex: none; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
-  nav { display: flex; align-items: center; height: 62px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--ink); }
-  .brand img { width: 28px; height: 28px; }
-  .brand:hover { text-decoration: none; }
-
-  main { max-width: 620px; margin: 0 auto; padding: 36px 20px 24px; text-align: center; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--teal-soft);
-    color: var(--teal); font-weight: 700; font-size: 14px; }
-  h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.08; margin: 18px 0 10px; font-weight: 900; text-wrap: balance; }
-  .lead, .help { text-wrap: balance; }
-  .lead { color: var(--soft); font-size: 18px; margin: 0 auto 28px; max-width: 480px; }
+  main { max-width: 660px; margin: 0 auto; padding: 44px 24px 24px; text-align: center; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 15px; border-radius: 99px; background: var(--tealbox); font-weight: 650; font-size: 15px; }
+  .chip[hidden] { display: none; }
+  svg.i { width: 1em; height: 1em; }
+  h1 { font-size: clamp(40px, 6vw, 60px); margin: 18px 0 14px; }
+  .lead { color: var(--quiet); font-size: 19px; margin: 0 auto 28px; max-width: 480px; text-wrap: balance; }
   .lead b { color: var(--ink); }
-
   .dl { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px;
-    font-weight: 700; font-size: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); min-width: 230px; }
-  .btn:hover { text-decoration: none; border-color: color-mix(in srgb, var(--ink) 25%, transparent); }
-  .btn.main { background: var(--ink); color: var(--bg); border-color: transparent; box-shadow: 0 10px 24px -12px rgba(42, 38, 33, .6); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; padding: 0 24px; min-width: 240px; border-radius: 99px; background: var(--pill); font-weight: 700; font-size: 17px; text-decoration: none; }
+  .btn.main { background: light-dark(#20160a, #f8f3ea); color: light-dark(#fff, #20160a); }
   .btn svg { width: 20px; height: 20px; }
-  .note { color: var(--faint); font-size: 14px; margin: 14px 0 0; min-height: 1.5em; }
-
-  .steps { list-style: none; padding: 0; margin: 40px 0 0; text-align: left; background: var(--surface); border: 1px solid var(--line);
-    border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; }
-  .steps li { display: flex; gap: 16px; padding: 18px 22px; border-top: 1px solid var(--line); }
+  .note { color: var(--quiet); font-size: 15px; margin: 16px 0 0; min-height: 1.5em; }
+  .steps { list-style: none; padding: 8px 28px; margin: 44px 0 0; text-align: left; background: var(--oat); border-radius: 28px; }
+  .steps li { display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid var(--hair); }
   .steps li:first-child { border-top: 0; }
-  .steps .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--coral-soft);
-    color: var(--coral-ui); font-weight: 800; font-size: 14px; }
+  .steps .n { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--card); box-shadow: 0 3px 0 var(--ks); font: 700 15px var(--round); }
   .steps b { display: block; }
-  .steps span { color: var(--soft); font-size: 15px; }
-
-  .help { margin: 28px 0 0; color: var(--soft); font-size: 15px; }
-  footer { text-align: center; color: var(--soft); font-size: 14px; padding: 40px 0 48px; }
-  @media (max-width: 520px) { .btn { width: 100%; min-width: 0; } }
+  .steps span { color: var(--boxtext); font-size: 16px; }
+  .steps .n { color: var(--ink); }
+  .help { margin: 28px 0 0; color: var(--quiet); font-size: 16px; text-wrap: balance; }
+  footer { text-align: center; }
+  @media (max-width: 560px) { .btn { width: 100%; min-width: 0; } }
 </style>
 </head>
 <body>
@@ -79,7 +50,7 @@
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
-<div class="wrap"><nav><a class="brand" href="../"><img src="../images/icon.png" alt="">Paws Off</a></nav></div>
+<div class="w"><nav><a class="logo" href="../"><img src="../images/icon.png" alt="">Paws Off</a></nav></div>
 
 <main>
   <span class="chip" id="chip" hidden><svg class="i"><use href="#check"/></svg>Payment received</span>
