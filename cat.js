@@ -19,5 +19,5 @@ const wipe=async()=>{clear();const me=job;$('typed').textContent='';set('you',{l
  for(let i=0;i<4;i++){const go=move(c,i%2?780:150,i%2?150:780,1300);for(let j=1;j<5;j++){await wait(still.matches?5:300);if(me!==job)return;set('you',{n:i*22+j*5,left:'1:'+(59-i*2)})}await go;if(me!==job)return}
  c.classList.remove('on');set('rest');say('Clean, and not one typo.')};
 $('send').onclick=send;$('wipe').onclick=wipe;
-const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){io.disconnect();if(!still.matches)setTimeout(()=>{if(!job)send()},900)}},{threshold:.4});io.observe(stage);
+const io=new IntersectionObserver((es)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if(!still.matches)setTimeout(()=>{if(!job)send()},900)}},{threshold:.4});io.observe(stage);
 }
