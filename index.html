@@ -130,80 +130,79 @@
   .try-note { text-align: center; color: var(--soft); font-size: 14px; margin: 0; }
 
   /* The Paws Off panel */
-  .panel { position: relative; width: 320px; height: 430px; flex: none; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; align-items: center;
-    text-align: center; color: var(--p-ink); font-family: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", system-ui, sans-serif;
+  .panel { position: relative; width: 320px; max-width: 100%; height: 430px; flex: none; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+    background: var(--p-card); color: var(--p-ink); font-family: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", system-ui, sans-serif;
     box-shadow: 0 30px 60px -22px rgba(30, 20, 10, .45), 0 0 0 1px rgba(42, 38, 33, .1);
-    --p-a: #f2ede4; --p-b: #ece5da; --y-a: #e6f3ee; --y-b: #d9ebe4; --w-a: #f4eaea; --w-b: #eddede; --p-ink: #2a2621; --p-soft: rgba(42, 38, 33, .62);
-    --p-line: rgba(42, 38, 33, .1); --chip: rgba(255, 255, 255, .6); --top-a: #fffdf9; --top-b: #f0e9de; --dish-a: #f5efe6; --dish-b: #fbf8f2;
-    --kb: #ddd2c2; --side: #cfc3b0; --leg: #a0958a; --kshadow: rgba(60, 40, 20, .35); --p-teal: #2aa68f; --p-coral: #e8704f; }
+    --p-card: #ffffff; --p-ink: #20160a; --p-soft: #6b6053; --p-teal: #1e8a76; --p-coral: #cf5230;
+    --box: #f4efe6; --box-you: #cfe9e0; --box-paw: #f6d9cf; --box-ink: #5a4f43; --pill: #f3f0ea; --pill-on: #e9e5de; --bar: #20160a; --bar-ink: #ffffff; --bar-soft: #cdc2b2;
+    --p-line: rgba(32, 22, 10, .12); --top-a: #fffdf9; --top-b: #f0e9de; --dish-a: #f5efe6; --dish-b: #fbf8f2; --shine: rgba(255, 255, 255, .5);
+    --kb: #ddd2c2; --side: #cfc3b0; --leg: #73685b; --kshadow: rgba(60, 40, 20, .35); }
   @media (prefers-color-scheme: dark) {
-    .panel { --p-a: #2d2a26; --p-b: #171513; --y-a: #1f3833; --y-b: #111a18; --w-a: #38272a; --w-b: #191112; --p-ink: #f3ece1; --p-soft: rgba(243, 236, 225, .62);
-      --p-line: rgba(255, 255, 255, .09); --chip: rgba(255, 255, 255, .06); --top-a: #3a3632; --top-b: #2a2724; --dish-a: #2c2926; --dish-b: #34312d;
-      --kb: #0f0e0c; --side: #0a0908; --leg: #8d8376; --kshadow: rgba(0, 0, 0, .6); --p-teal: #4fd6b8; --p-coral: #ff8a5c;
+    .panel { --p-card: #1b1815; --p-ink: #f8f3ea; --p-soft: #b3a898; --p-teal: #4fd6b8; --p-coral: #ff8a5c;
+      --box: #2a2622; --box-you: #17413a; --box-paw: #54302a; --box-ink: #d3c9bb; --pill: #2b2621; --pill-on: #3d3731; --bar: #3a3734; --bar-ink: #f8f3ea; --bar-soft: #cfc5b7;
+      --p-line: rgba(248, 243, 234, .14); --top-a: #3a3632; --top-b: #2a2724; --dish-a: #2c2926; --dish-b: #34312d; --shine: rgba(255, 255, 255, .08);
+      --kb: #0f0e0c; --side: #0a0908; --leg: #a89e90; --kshadow: rgba(0, 0, 0, .6);
       box-shadow: 0 30px 60px -22px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .08); }
   }
-  .panel .bg { position: absolute; inset: 0; transition: opacity .5s ease; }
-  .panel .b-rest { background: linear-gradient(var(--p-a), var(--p-b)); }
-  .panel .b-you { background: linear-gradient(var(--y-a), var(--y-b)); opacity: 0; }
-  .panel .b-paw { background: linear-gradient(var(--w-a), var(--w-b)); opacity: 0; }
-  @media (prefers-color-scheme: dark) {
-    .panel .b-rest { background: radial-gradient(120% 80% at 50% 30%, var(--p-a), var(--p-b)); }
-    .panel .b-you { background: radial-gradient(120% 80% at 50% 30%, var(--y-a), var(--y-b)); }
-    .panel .b-paw { background: radial-gradient(120% 80% at 50% 30%, var(--w-a), var(--w-b)); }
-  }
-  .desk.locked:not(.paw) .panel .b-you, .desk.paw .panel .b-paw { opacity: 1; }
-  .panel > :not(.bg) { position: relative; }
   .panel svg { width: 14px; height: 14px; flex: none; }
-  .p-chip { margin-top: 16px; height: 30px; padding: 0 13px; display: inline-flex; align-items: center; gap: 7px; border-radius: 99px; border: 1px solid var(--p-line);
-    background: var(--chip); color: var(--p-ink); font: 700 12px/1 inherit; font-family: inherit; cursor: pointer; }
+  .panel button { font-family: inherit; }
+  .p-head { height: 72px; flex: none; padding: 14px 14px 0 20px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .p-title { margin: 0; font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: 0; }
+  .p-gear { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--pill); }
+  .panel .p-gear svg { width: 16px; height: 16px; }
+  .desk.locked .p-gear { visibility: hidden; }
+  .p-chip { margin: 1px 0 0 -7px; height: 20px; padding: 0 7px; display: flex; align-items: center; gap: 6px; border: 0; border-radius: 99px;
+    background: none; color: var(--p-soft); font-size: 12px; font-weight: 500; line-height: 1; cursor: pointer; }
+  .p-chip:not(:disabled):hover { background: var(--pill); }
   .p-chip:disabled { cursor: default; }
-  .p-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--p-coral); box-shadow: inset 0 0 0 1.5px var(--p-coral); }
+  .p-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--p-coral); }
   .p-chip.off .dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--p-soft); }
-  .p-chip.off { color: var(--p-soft); }
-  .p-chip .lk, .p-chip .pw { display: none; width: 12px; height: 12px; }
+  .panel .p-chip svg { display: none; width: 12px; height: 12px; }
   .p-chip .lk { color: var(--p-teal); } .p-chip .pw { color: var(--p-coral); }
   .desk.locked .p-chip .dot { display: none; }
   .desk.locked:not(.paw) .p-chip .lk, .desk.paw .p-chip .pw { display: block; }
-  .p-stage { position: relative; width: 100%; height: 196px; margin-top: 6px; display: grid; place-items: center; }
-  .p-key { position: relative; width: 150px; height: 150px; border-radius: 34px; border: 1px solid var(--kb); background: linear-gradient(var(--top-a), var(--top-b)); padding: 0; cursor: pointer;
-    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .5), 0 11px 0 var(--side), 0 24px 30px -6px var(--kshadow); transform: translateY(-6px); color: var(--p-ink);
+  .p-box { height: 270px; flex: none; margin: 0 12px; padding-top: 24px; border-radius: 16px; background: var(--box); display: flex; flex-direction: column; align-items: center;
+    text-align: center; transition: background .4s ease; }
+  .desk.locked .p-box { background: var(--box-you); }
+  .desk.paw .p-box { background: var(--box-paw); }
+  .p-key { position: relative; flex: none; width: 150px; height: 150px; border-radius: 34px; border: 1px solid var(--kb); background: linear-gradient(var(--top-a), var(--top-b)); padding: 0; cursor: pointer;
+    box-shadow: inset 0 2px 0 var(--shine), 0 11px 0 var(--side), 0 24px 30px -6px var(--kshadow); transform: translateY(-6px); color: var(--p-ink);
     transition: transform .25s cubic-bezier(.2, .8, .3, 1), box-shadow .25s cubic-bezier(.2, .8, .3, 1); display: grid; place-items: center; }
-  @media (prefers-color-scheme: dark) { .p-key { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 11px 0 var(--side), 0 24px 30px -6px var(--kshadow); } }
   .p-key:hover { transform: translateY(-7px) scale(1.02); }
   .p-key::after { content: ""; position: absolute; inset: 14px; border-radius: 24px; background: linear-gradient(var(--dish-a), var(--dish-b)); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .14); }
-  .desk.locked .p-key, .p-key:active { transform: translateY(4px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), 0 2px 0 var(--side), 0 8px 14px -4px var(--kshadow); }
+  .desk.locked .p-key, .p-key:active { transform: translateY(4px); box-shadow: inset 0 2px 0 var(--shine), 0 2px 0 var(--side), 0 8px 14px -4px var(--kshadow); }
   .p-leg { position: absolute; left: 26px; top: 23px; z-index: 1; font-size: 9.5px; font-weight: 900; letter-spacing: .14em; color: var(--leg); }
   .p-led { position: absolute; right: 27px; top: 26px; z-index: 1; width: 8px; height: 8px; border-radius: 50%; opacity: 0; transition: opacity .3s; }
   .desk.locked:not(.paw) .p-led { opacity: 1; background: var(--p-teal); box-shadow: 0 0 8px var(--p-teal); }
   .desk.paw .p-led { opacity: 1; background: var(--p-coral); box-shadow: 0 0 8px var(--p-coral); }
-  .p-key .sym { position: relative; z-index: 1; width: 46px; height: 46px; transition: color .3s; }
+  .panel .p-key .sym { position: relative; z-index: 1; width: 48px; height: 48px; transition: color .3s; }
   .p-key .s-lock { display: none; }
   .desk.locked:not(.paw) .p-key .s-paw { display: none; }
-  .desk.locked:not(.paw) .p-key .s-lock { display: block; color: var(--p-teal); filter: drop-shadow(0 0 9px var(--p-teal)); }
-  .desk.paw .p-key .s-paw { color: var(--p-coral); filter: drop-shadow(0 0 9px var(--p-coral)); }
-  .p-title { margin: 2px 0 0; font-size: 20px; font-weight: 800; }
-  .p-sub { margin: 3px 0 0; max-width: 266px; font-size: 12px; line-height: 1.42; color: var(--p-soft); min-height: 51px; }
-  .p-row { margin-top: 8px; height: 30px; display: flex; align-items: center; gap: 6px; position: relative; }
-  .p-row > svg { color: var(--p-soft); }
-  .p-pill { height: 28px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; gap: 5px; font: 700 12px/1 inherit; font-family: inherit;
-    color: var(--p-ink); background: linear-gradient(var(--top-a), var(--top-b)); border: 1px solid var(--kb); box-shadow: 0 2px 0 var(--side); cursor: pointer; }
-  .p-pill:active { transform: translateY(1.5px); box-shadow: 0 .5px 0 var(--side); }
-  .p-info { display: none; height: 28px; padding: 0 12px; border-radius: 99px; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
-    background: var(--chip); border: 1px solid var(--p-line); font-variant-numeric: tabular-nums; }
-  .desk.locked .p-row > svg, .desk.locked .p-pill { display: none; }
-  .desk.locked .p-info { display: inline-flex; }
-  .p-menu { position: absolute; bottom: 34px; left: 50%; transform: translateX(-42%); z-index: 6; min-width: 168px; padding: 5px; border-radius: 10px; text-align: left;
-    background: color-mix(in srgb, var(--p-a) 92%, white); border: 1px solid var(--p-line); box-shadow: 0 14px 30px -10px rgba(0, 0, 0, .35); display: none; }
+  .desk.locked:not(.paw) .p-key .s-lock { display: block; color: var(--p-teal); filter: drop-shadow(0 0 9px color-mix(in srgb, var(--p-teal) 45%, transparent)); }
+  .desk.paw .p-key .s-paw { color: var(--p-coral); filter: drop-shadow(0 0 9px color-mix(in srgb, var(--p-coral) 45%, transparent)); }
+  .p-sub { margin: 24px 0 0; max-width: 262px; font-size: 12px; line-height: 17px; color: var(--box-ink); }
+  .p-row { position: relative; flex: none; height: 42px; margin: 10px 12px 0; }
+  .p-pill, .p-info { width: 100%; height: 42px; padding: 0 16px; border: 0; border-radius: 99px; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; line-height: 1; }
+  .p-pill { display: flex; background: var(--pill); color: var(--p-ink); cursor: pointer; }
+  .p-pill:hover { background: var(--pill-on); }
+  .p-pill svg { color: var(--p-soft); }
+  .p-pill svg:last-child, .p-info .left { margin-left: auto; }
+  .p-info { display: none; background: var(--bar); color: var(--bar-ink); font-variant-numeric: tabular-nums; }
+  .panel .p-info svg { width: 17px; height: 17px; }
+  .p-info .left { color: var(--bar-soft); }
+  .desk.locked .p-pill { display: none; }
+  .desk.locked .p-info { display: flex; }
+  .p-menu { position: absolute; bottom: 46px; left: 0; z-index: 6; min-width: 178px; padding: 5px; border-radius: 10px; text-align: left;
+    background: var(--p-card); border: 1px solid var(--p-line); box-shadow: 0 14px 30px -10px rgba(0, 0, 0, .35); display: none; }
   @media (prefers-color-scheme: dark) { .p-menu { background: #2b2825; } }
   .p-menu.open { display: block; }
   .p-menu button { display: flex; width: 100%; align-items: center; gap: 8px; border: 0; background: none; padding: 6px 9px; border-radius: 6px; color: var(--p-ink);
-    font: 600 12.5px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
-  .p-menu button:hover { background: var(--p-coral); color: #fff; }
-  .p-menu button .ck { width: 12px; visibility: hidden; }
+    font-size: 12.5px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+  .p-menu button:hover { background: var(--p-ink); color: var(--p-card); }
+  .panel .p-menu .ck { width: 12px; visibility: hidden; }
   .p-menu button.sel .ck { visibility: visible; }
-  .p-foot { margin-top: auto; width: 100%; height: 44px; border-top: 1px solid var(--p-line); display: flex; align-items: center; gap: 6px; padding: 0 16px;
-    font-size: 11.5px; font-weight: 600; color: var(--p-soft); }
-  .p-foot .ft { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-foot { flex: 1; display: flex; align-items: center; gap: 6px; padding: 0 20px; font-size: 11.5px; font-weight: 500; color: var(--p-soft); }
+  .p-foot .ft { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .p-foot .fp { color: var(--p-coral); }
 
   /* Sections */
@@ -403,6 +402,7 @@
   <symbol id="paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.4"/><ellipse cx="5.6" cy="10.6" rx="2.1" ry="2.6" transform="rotate(-18 5.6 10.6)"/><ellipse cx="9.4" cy="6.4" rx="2.1" ry="2.7" transform="rotate(-6 9.4 6.4)"/><ellipse cx="14.6" cy="6.4" rx="2.1" ry="2.7" transform="rotate(6 14.6 6.4)"/><ellipse cx="18.4" cy="10.6" rx="2.1" ry="2.6" transform="rotate(18 18.4 10.6)"/></g></symbol>
   <symbol id="pawring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><g fill="var(--ring-ink, #fff)" transform="translate(4.2 4.2) scale(.65)"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.4"/><ellipse cx="5.6" cy="10.6" rx="2.1" ry="2.6" transform="rotate(-18 5.6 10.6)"/><ellipse cx="9.4" cy="6.4" rx="2.1" ry="2.7" transform="rotate(-6 9.4 6.4)"/><ellipse cx="14.6" cy="6.4" rx="2.1" ry="2.7" transform="rotate(6 14.6 6.4)"/><ellipse cx="18.4" cy="10.6" rx="2.1" ry="2.6" transform="rotate(18 18.4 10.6)"/></g></symbol>
   <symbol id="lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
+  <symbol id="unlock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="10.5" width="13" height="10" rx="2.5"/><path d="M13 10.5V7.5a4 4 0 0 1 8 0v2"/></g></symbol>
   <symbol id="kbd" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M6 13h.01M9 13h.01M12 13h.01M15 13h.01M18 13h.01M8 15.6h8"/></g></symbol>
   <symbol id="timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.8h4"/></g></symbol>
   <symbol id="chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -458,25 +458,28 @@
     </div>
     <div class="desk rv" id="desk">
       <div class="panel" id="panel" role="group" aria-label="Paws Off">
-        <i class="bg b-rest"></i><i class="bg b-you"></i><i class="bg b-paw"></i>
-        <button class="p-chip" id="chip" title="Paw detection locks the keyboard by itself when a cat walks on it. Click to switch it off."><i class="dot"></i><svg class="lk"><use href="#lock"/></svg><svg class="pw"><use href="#paw"/></svg><span id="chipText">Watching for paws</span></button>
-        <div class="p-stage">
-          <button class="p-key" id="key" aria-label="Lock the keyboard"><span class="p-leg" id="leg">LOCK</span><i class="p-led"></i><svg class="sym s-paw"><use href="#paw"/></svg><svg class="sym s-lock"><use href="#lock"/></svg></button>
+        <div class="p-head">
+          <div>
+            <h3 class="p-title" id="title">Click to lock.</h3>
+            <button class="p-chip" id="chip" title="Paw detection locks the keyboard by itself when a cat walks on it. Click to switch it off."><i class="dot"></i><svg class="lk"><use href="#lock"/></svg><svg class="pw"><use href="#paw"/></svg><span id="chipText">Watching for paws</span></button>
+          </div>
+          <span class="p-gear" aria-hidden="true"><svg><use href="#gear"/></svg></span>
         </div>
-        <h3 class="p-title" id="title">Click to lock.</h3>
-        <p class="p-sub" id="sub">It locks by itself when a cat walks on the keys. Lock it yourself to clean or step away.</p>
+        <div class="p-box">
+          <button class="p-key" id="key" aria-label="Lock the keyboard"><span class="p-leg" id="leg">LOCK</span><i class="p-led"></i><svg class="sym s-paw"><use href="#paw"/></svg><svg class="sym s-lock"><use href="#lock"/></svg></button>
+          <p class="p-sub" id="sub">It locks by itself when a cat walks on the keys. Lock it yourself to clean or step away.</p>
+        </div>
         <div class="p-row">
-          <svg><use href="#timer"/></svg>
-          <button class="p-pill" id="pill"><span id="pillText">Until I unlock</span><svg style="width:10px;height:10px;opacity:.55"><use href="#chev"/></svg></button>
+          <button class="p-pill" id="pill"><svg><use href="#timer"/></svg><span id="pillText">Until I unlock</span><svg><use href="#chev"/></svg></button>
           <div class="p-menu" id="menu" role="menu">
             <button data-s="0" class="sel"><svg class="ck"><use href="#check"/></svg>Until I unlock</button>
             <button data-s="120"><svg class="ck"><use href="#check"/></svg>For 2 minutes</button>
             <button data-s="300"><svg class="ck"><use href="#check"/></svg>For 5 minutes</button>
             <button data-s="900"><svg class="ck"><use href="#check"/></svg>For 15 minutes</button>
           </div>
-          <span class="p-info"><svg><use href="#kbd"/></svg><span id="info">0 keys caught</span></span>
+          <div class="p-info"><svg><use href="#kbd"/></svg><span id="info">0 keys caught</span><span class="left" id="left"></span></div>
         </div>
-        <div class="p-foot"><svg class="fp" id="footIcon"><use href="#paw"/></svg><span class="ft" id="foot">⌃⌘L locks from anywhere</span><svg><use href="#gear"/></svg></div>
+        <div class="p-foot"><svg id="footIcon"><use href="#kbd"/></svg><span class="ft" id="foot">⌃⌘L locks from anywhere</span></div>
       </div>
       <div class="board">
         <div class="field">
@@ -599,7 +602,7 @@
       </div>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="media/settings-dark.png">
-        <img src="media/settings-light.png" alt="Paws Off settings: appearance, unlock phrase, paw detection, updates and paw stats" width="864" height="1148" loading="lazy">
+        <img src="media/settings-light.png" alt="Paws Off settings: appearance, unlock phrase, paw detection, show when locked, updates and paw stats" width="864" height="1084" loading="lazy">
       </picture>
     </div>
   </section>
@@ -761,15 +764,19 @@
     $('key').setAttribute('aria-label', S.locked ? 'Unlock the keyboard' : 'Lock the keyboard');
     $('pillText').textContent = S.timer ? `For ${S.timer / 60} minutes` : 'Until I unlock';
     document.querySelectorAll('#menu button').forEach(b => b.classList.toggle('sel', +b.dataset.s === S.timer));
-    let info = `${S.caught} key${S.caught === 1 ? '' : 's'} caught`;
-    if (S.locked && S.endsAt) { const left = Math.max(0, Math.ceil((S.endsAt - Date.now()) / 1000)); info += ` · ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left`; }
-    $('info').textContent = info;
+    $('info').textContent = `${S.caught} key${S.caught === 1 ? '' : 's'} caught`;
+    const left = S.locked && S.endsAt ? Math.max(0, Math.ceil((S.endsAt - Date.now()) / 1000)) : null;
+    $('left').textContent = left === null ? '' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left`;
     $('heldText').textContent = S.paw ? 'Caught a paw · type unlock to get your keys back' : 'Locked · type unlock to get your keys back';
-    const foot = $('foot'), fi = $('footIcon');
-    if (S.locked) { foot.textContent = 'Releases if your computer locks or sleeps'; fi.style.display = 'none'; }
-    else if (S.last && Date.now() - S.last.at < 60000) { foot.textContent = `${S.last.paw ? 'Paws caught' : 'All done'} · ${S.last.keys} key${S.last.keys === 1 ? '' : 's'} stopped`; fi.style.display = ''; }
-    else if (S.ignored > 0) { foot.textContent = `${S.ignored.toLocaleString()} key${S.ignored === 1 ? '' : 's'} politely ignored`; fi.style.display = ''; }
-    else { foot.textContent = isMac ? '⌃⌘L locks from anywhere' : 'Ctrl+Alt+L locks from anywhere'; fi.style.display = ''; }
+    const foot = (icon, line, coral) => {
+      $('foot').textContent = line;
+      $('footIcon').firstElementChild.setAttribute('href', '#' + icon);
+      $('footIcon').classList.toggle('fp', !!coral);
+    };
+    if (S.locked) foot('unlock', `Releases if your ${isMac ? 'Mac' : 'PC'} locks or sleeps`);
+    else if (S.last && Date.now() - S.last.at < 60000) foot(S.last.paw ? 'paw' : 'check', `${S.last.paw ? 'Paws caught' : 'All done'} · ${S.last.keys} key${S.last.keys === 1 ? '' : 's'} stopped`);
+    else if (S.ignored > 0) foot('paw', `${S.ignored.toLocaleString()} key${S.ignored === 1 ? '' : 's'} politely ignored`, true);
+    else foot('kbd', `${isMac ? '⌃⌘L' : 'Ctrl+Alt+L'} locks from anywhere`);
   }
 
   function lock(byPaw = false, keys = 0) {
