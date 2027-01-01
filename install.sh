@@ -46,7 +46,7 @@ open "$dest/$APP"
 cat <<'NEXT'
 
 One last step, so Paws Off can pause your keyboard:
-  1. In the Paws Off window, click Grant Access.
+  1. In the Paws Off window, click the big Allow key (paste your licence key first, if it asks).
   2. Click Open System Settings, then switch on Paws Off (Touch ID or password).
   3. Done: look for the paw in your menu bar. Click it to lock your keyboard.
 NEXT
