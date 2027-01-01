@@ -8,7 +8,6 @@ The website for Paws Off, live at https://trypawsoff.app/.
 | `style.css` | The look of both pages, with the app's own colours |
 | `card.js` | The app's card, drawn in HTML. Change it when the app's card changes |
 | `cat.js` | The laptop scene: the cat, the cloth and the big key |
-| `media/` | Pictures of the app as of 3.2.0. No page uses them now |
 | `download/` | The download page: buyers land here after checkout, and the purchase email links to it. Starts the right download for Mac or Windows |
 | `install.sh`, `install.ps1` | One-line installers (not shown on the page; still tested weekly) |
 | `keys/cancelled.txt` | Cancelled licence key numbers (refunds), read by the app once a week |
